@@ -3,14 +3,14 @@
 //  cpp-log-test
 //
 //  Created by Piotr Brzeski on 2023-10-12.
-//  Copyright © 2023 Brzeski.net. All rights reserved.
+//  Copyright © 2023-2026 Brzeski.net. All rights reserved.
 //
 
 #include <cpp-log/log.h>
 #include <thread>
 #include <chrono>
 
-int main(int argc, const char * argv[]) {
+int main() {
 	logger::log("Not started");
 	{
 		auto log = logger::start(logger::cout());

@@ -3,7 +3,7 @@
 //  cpp-log
 //
 //  Created by Piotr Brzeski on 2023-10-13.
-//  Copyright © 2023 Brzeski.net. All rights reserved.
+//  Copyright © 2023-2026 Brzeski.net. All rights reserved.
 //
 
 #include "target.h"
@@ -23,10 +23,10 @@ void stream_target::log(std::string const& message) {
 
 
 file_target::file_target(std::string const& path)
-: stream_target(m_file)
+: stream_target(m_file_stream)
 {
-	m_file.open(path);
-	if(!m_file) {
+	m_file_stream.open(path);
+	if(!m_file_stream) {
 		throw std::runtime_error("Can not open log file \"" + path + '"');
 	}
 }

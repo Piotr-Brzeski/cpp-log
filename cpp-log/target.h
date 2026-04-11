@@ -3,7 +3,7 @@
 //  cpp-log
 //
 //  Created by Piotr Brzeski on 2023-10-13.
-//  Copyright © 2023 Brzeski.net. All rights reserved.
+//  Copyright © 2023-2026 Brzeski.net. All rights reserved.
 //
 
 #pragma once
@@ -30,12 +30,15 @@ private:
 	std::ostream& m_stream;
 };
 
-class file_target: public stream_target {
+namespace internal {
+struct file_stream {
+	std::ofstream m_file_stream;
+};
+}
+
+class file_target: private internal::file_stream, public stream_target {
 public:
 	file_target(std::string const& path);
-	
-private:
-	std::ofstream m_file;
 };
 
 target::ptr cout();

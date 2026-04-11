@@ -27,7 +27,7 @@ public:
 private:
 	void do_work();
 	void move_to_empty_messages(std::vector<message::ptr>& messages);
-	void get_empty_message(message::ptr& msg);
+	message::ptr get_empty_message();
 	void log_messages(std::vector<message::ptr>& messages);
 	void log_message(message& message);
 	

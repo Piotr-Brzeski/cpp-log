@@ -3,19 +3,22 @@
 //  cpp-log
 //
 //  Created by Piotr Brzeski on 2023-10-04.
-//  Copyright © 2023 Brzeski.net. All rights reserved.
+//  Copyright © 2023-2026 Brzeski.net. All rights reserved.
 //
 
 #include "log.h"
 #include "object.h"
+#include <mutex>
 
 using namespace logger;
 
 namespace {
 
 std::weak_ptr<object> logger_object;
+std::mutex            logger_mutex;
 
 std::shared_ptr<object> get_or_create() {
+	auto lock = std::lock_guard(logger_mutex);
 	auto ptr = logger_object.lock();
 	if(!ptr) {
 		ptr = std::make_shared<object>();

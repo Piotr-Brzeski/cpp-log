@@ -40,12 +40,13 @@ void object::start() {
 }
 
 void object::log(message::ptr& message) {
+	auto empty_message = get_empty_message();
 	{
 		auto lock = std::unique_lock(m_mutex);
 		m_messages_to_log.push_back(std::move(message));
 	}
 	m_condition.notify_one();
-	get_empty_message(message);
+	message = std::move(empty_message);
 }
 
 void object::do_work() {
@@ -74,16 +75,16 @@ void object::move_to_empty_messages(std::vector<message::ptr>& messages) {
 	}
 }
 
-void object::get_empty_message(message::ptr& msg) {
+message::ptr object::get_empty_message() {
 	{
 		auto lock = std::lock_guard(m_empty_messages_mutex);
 		if(!m_empty_messages.empty()) {
-			msg = std::move(m_empty_messages.back());
+			auto msg = std::move(m_empty_messages.back());
 			m_empty_messages.pop_back();
-			return;
+			return msg;
 		}
 	}
-	msg = std::make_unique<message>();
+	return std::make_unique<message>();
 }
 
 void object::log_messages(std::vector<message::ptr>& messages) {
