@@ -35,7 +35,10 @@ void append(std::string& str, message::time_point time) {
 	auto pos = str.size();
 	str += "YYYY-mm-DD HH:MM:SS.___";
 	std::tm tm = *std::localtime(&time_t);
-	auto len = std::strftime(str.data() + pos, 20, "%F %T", &tm);
+#ifndef NDEBUG
+	auto len =
+#endif
+	std::strftime(str.data() + pos, 20, "%F %T", &tm);
 	assert(len == 19);
 	str[pos + 19] = '.';
 	str[pos + 20] = '0' + static_cast<char>(milliseconds % 1000 / 100);
